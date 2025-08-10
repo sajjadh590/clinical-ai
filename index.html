@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>دستیار پیشرفته شرح حال پزشکی</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50 font-fa">
+<div id="app-root">
+    <header class="header">
+        <div class="header-left">
+            <i class="fas fa-stethoscope logo"></i>
+            <h1 id="app-title" class="text-lg font-bold"></h1>
+        </div>
+        <div class="header-right">
+            <button id="lang-toggle" class="lang-btn">EN</button>
+            <button id="theme-toggle" class="icon-btn"><i class="fas fa-moon"></i></button>
+        </div>
+    </header>
+    <main class="container">
+        <div class="main-grid">
+            <section class="panel form-panel">
+                <form id="main-form">
+                    <div class="section">
+                        <h2 data-translate-key="patientID" class="font-bold"></h2>
+                        <div class="grid-2">
+                            <input id="name" data-translate-key="namePlaceholder" class="input">
+                            <input id="family_name" data-translate-key="familyNamePlaceholder" class="input">
+                            <input id="age" data-translate-key="agePlaceholder" class="input" type="number">
+                            <select id="gender" class="input">
+                                <option value="" data-translate-key="genderSelect"></option>
+                                <option value="Male" data-translate-key="genderMale"></option>
+                                <option value="Female" data-translate-key="genderFemale"></option>
+                            </select>
+                            <select id="marital_status" class="input">
+                                <option value="" data-translate-key="maritalSelect"></option>
+                                <option value="Single" data-translate-key="maritalSingle"></option>
+                                <option value="Married" data-translate-key="maritalMarried"></option>
+                                <option value="Divorced" data-translate-key="maritalDivorced"></option>
+                                <option value="Widowed" data-translate-key="maritalWidowed"></option>
+                            </select>
+                            <input id="occupation" data-translate-key="occupationPlaceholder" class="input">
+                        </div>
+                    </div>
+                    
+                    <div class="section">
+                        <h2 data-translate-key="ccTitle" class="font-bold"></h2>
+                        <textarea id="cc" rows="2" data-translate-key="ccPlaceholder" class="input"></textarea>
+                    </div>
+
+                    <div id="ai-questions-container" class="section hidden">
+                        <h3 data-translate-key="aiQuestionsLabel" class="font-semibold text-sm mb-2"></h3>
+                        <div id="ai-questions-list" class="bg-blue-50 dark:bg-blue-900/50 p-3 rounded-lg text-sm"></div>
+                    </div>
+
+                    <div class="section">
+                        <h2 data-translate-key="hpiTitle" class="font-bold"></h2>
+                        <textarea id="hpi-narrative" data-translate-key="hpiPlaceholder" class="input" rows="4"></textarea>
+                        
+                        <div class="mt-3">
+                            <button type="button" id="toggle-opqrst-btn" class="text-sm text-blue-500 hover:underline">
+                                <i class="fas fa-plus-circle mr-1"></i><span data-translate-key="addOpqrst"></span>
+                            </button>
+                        </div>
+                        
+                        <div id="opqrst-container" class="hidden mt-3 p-3 border rounded-lg dark:border-gray-700">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-3">
+                                <input id="opqrst_o" data-translate-key="opqrstO" class="input text-sm">
+                                <input id="opqrst_p" data-translate-key="opqrstP" class="input text-sm">
+                                <input id="opqrst_q" data-translate-key="opqrstQ" class="input text-sm">
+                                <input id="opqrst_r" data-translate-key="opqrstR" class="input text-sm">
+                                <input id="opqrst_s" data-translate-key="opqrstS" class="input text-sm">
+                                <input id="opqrst_t" data-translate-key="opqrstT" class="input text-sm">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section histories">
+                        <h2 data-translate-key="historiesTitle" class="font-bold"></h2>
+                        <textarea id="pmh" rows="3" data-translate-key="pmhPlaceholder" class="input"></textarea>
+                        <textarea id="fh" rows="2" data-translate-key="fhPlaceholder" class="input"></textarea>
+                        <textarea id="dh" rows="3" data-translate-key="dhPlaceholder" class="input"></textarea>
+                        <textarea id="sh" rows="2" data-translate-key="shPlaceholder" class="input"></textarea>
+                        <input id="ah" data-translate-key="ahPlaceholder" class="input">
+                    </div>
+                    
+                    <div class="section">
+                        <h2 data-translate-key="rosTitle" class="font-bold"></h2>
+                        <div id="ros-accordion"></div>
+                    </div>
+                    
+                    <div class="section">
+                        <h2 data-translate-key="pheTitle" class="font-bold"></h2>
+                        <div id="phe-accordion"></div>
+                    </div>
+                    
+                    <div class="section">
+                        <div class="actions">
+                            <button id="generate-report-btn" type="button" class="btn-primary">
+                                <span id="generate-btn-text" data-translate-key="generateReportBtn"></span>
+                                <i id="loading-spinner" class="fas fa-spinner fa-spin hidden ml-2"></i>
+                            </button>
+                            <button id="clear-btn" type="button" class="btn-secondary" data-translate-key="clearBtn"></button>
+                        </div>
+                    </div>
+                </form>
+            </section>
+            <aside class="panel summary-panel">
+                <div id="ai-output-container">
+                    <h3 data-translate-key="summaryTitle" class="font-bold"></h3>
+                    <div id="ai-summary" class="summary-content prose"></div>
+                    <hr class="my-4">
+                    <h3 data-translate-key="problemListTitle" class="font-bold"></h3>
+                    <div id="ai-problem-list" class="ai-output prose"></div>
+                    <hr class="my-4">
+                    <h3 data-translate-key="ddxTitle" class="font-bold"></h3>
+                    <div id="ai-ddx" class="ai-output prose"></div>
+                    <hr class="my-4">
+                    <h3 data-translate-key="planTitle" class="font-bold"></h3>
+                    <div id="ai-plan" class="ai-output prose"></div>
+                </div>
+            </aside>
+        </div>
+    </main>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
